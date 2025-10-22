@@ -1,9 +1,15 @@
 import pygame
 import sys
+from pathlib import Path
 from lvl1 import Level1
 from lvl2 import Level2
 from lvl3 import Level3
 from move import PlayerController
+
+def resource_path(relative_path: str) -> str:
+    """Return the absolute path to a resource bundled with PyInstaller."""
+    base_path = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+    return str(base_path / Path(relative_path))
 
 
 class Game:
@@ -213,7 +219,7 @@ Suafer погряз в своих идеях и попал в другой ми�
 
     def load_cgr_logo(self):
         try:
-            logo = pygame.image.load("CGR.jpg")
+            logo = pygame.image.load(resource_path("CGR.jpg"))
             logo = pygame.transform.scale(logo, (400, 300))
             return logo
         except Exception as e:
@@ -226,7 +232,7 @@ Suafer погряз в своих идеях и попал в другой ми�
 
     def load_death_image(self):
         try:
-            death_image = pygame.image.load("dead.jpg")
+            death_image = pygame.image.load(resource_path("dead.jpg"))
             death_image = pygame.transform.scale(death_image, (400, 300))
             return death_image
         except Exception as e:
@@ -239,7 +245,7 @@ Suafer погряз в своих идеях и попал в другой ми�
 
     def load_win_image(self):
         try:
-            win_image = pygame.image.load("win.jpg")
+            win_image = pygame.image.load(resource_path("win.jpg"))
             win_image = pygame.transform.scale(win_image, (400, 300))
             return win_image
         except Exception as e:
@@ -252,7 +258,7 @@ Suafer погряз в своих идеях и попал в другой ми�
 
     def load_lvl2_image(self):
         try:
-            lvl2_image = pygame.image.load("lvl2.jpg")
+            lvl2_image = pygame.image.load(resource_path("lvl2.jpg"))
             lvl2_image = pygame.transform.scale(lvl2_image, (400, 300))
             return lvl2_image
         except Exception as e:
@@ -265,7 +271,7 @@ Suafer погряз в своих идеях и попал в другой ми�
 
     def load_lvl3_image(self):
         try:
-            lvl3_image = pygame.image.load("lvl3.2.jpg")
+            lvl3_image = pygame.image.load(resource_path("lvl3.2.jpg"))
             lvl3_image = pygame.transform.scale(lvl3_image, (400, 300))
             return lvl3_image
         except Exception as e:
@@ -278,7 +284,7 @@ Suafer погряз в своих идеях и попал в другой ми�
 
     def load_player_image(self):
         try:
-            player_image = pygame.image.load("MC.png").convert_alpha()
+            player_image = pygame.image.load(resource_path("MC.png")).convert_alpha()
             player_image = pygame.transform.scale(player_image, (40, 40))
             return player_image
         except Exception as e:
@@ -288,7 +294,7 @@ Suafer погряз в своих идеях и попал в другой ми�
 
     def load_enemy_image(self):
         try:
-            enemy_image = pygame.image.load("mouse.png").convert_alpha()
+            enemy_image = pygame.image.load(resource_path("mouse.png")).convert_alpha()
             enemy_image = pygame.transform.scale(enemy_image, (40, 40))
             return enemy_image
         except Exception as e:
@@ -298,7 +304,7 @@ Suafer погряз в своих идеях и попал в другой ми�
 
     def load_enemy2_image(self):
         try:
-            enemy2_image = pygame.image.load("enemy2.png").convert_alpha()
+            enemy2_image = pygame.image.load(resource_path("enemy2.png")).convert_alpha()
             enemy2_image = pygame.transform.scale(enemy2_image, (40, 40))
             return enemy2_image
         except Exception as e:
@@ -308,7 +314,7 @@ Suafer погряз в своих идеях и попал в другой ми�
 
     def load_boss_image(self):
         try:
-            boss_image = pygame.image.load("boss.png").convert_alpha()
+            boss_image = pygame.image.load(resource_path("boss.png")).convert_alpha()
             boss_image = pygame.transform.scale(boss_image, (120, 80))
             return boss_image
         except Exception as e:
@@ -321,7 +327,7 @@ Suafer погряз в своих идеях и попал в другой ми�
 
     def load_mainboss_image(self):
         try:
-            boss_image = pygame.image.load("mainboss.png").convert_alpha()
+            boss_image = pygame.image.load(resource_path("mainboss.png")).convert_alpha()
             boss_image = pygame.transform.scale(boss_image, (80, 60))
             return boss_image
         except Exception as e:
@@ -334,7 +340,7 @@ Suafer погряз в своих идеях и попал в другой ми�
 
     def load_ira_image(self):
         try:
-            ira_image = pygame.image.load("ira.png").convert_alpha()
+            ira_image = pygame.image.load(resource_path("ira.png")).convert_alpha()
             ira_image = pygame.transform.scale(ira_image, (60, 80))
             return ira_image
         except Exception as e:
@@ -350,7 +356,7 @@ Suafer погряз в своих идеях и попал в другой ми�
         final_images = []
         for i in range(1, 8):  # fin1.jpg до fin7.jpg
             try:
-                image = pygame.image.load(f"fin/fin{i}.jpg")
+                image = pygame.image.load(resource_path(f"fin/fin{i}.jpg"))
                 image = pygame.transform.scale(image, (400, 300))
                 final_images.append(image)
             except Exception as e:
